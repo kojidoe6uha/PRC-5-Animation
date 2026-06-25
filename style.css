@@ -1,0 +1,231 @@
+/* ---------- Сброс и базовые стили ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+  color: #222;
+  background-color: #fafafa;
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+:root {
+  --color-primary: #6C3CB0;
+  --color-accent: #9B7BC0;
+}
+
+/* ---------- Шапка и навигация ---------- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 3px solid var(--color-primary);
+  margin-bottom: 30px;
+  position: relative;
+}
+
+header h1 {
+  color: var(--color-primary);
+  font-size: 2rem;
+}
+
+nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+nav a {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 5px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease; /* Анимация */
+}
+
+nav a:hover {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-primary);
+}
+
+nav a.active {
+  text-decoration: underline;
+  color: var(--color-accent);
+  border-bottom-color: var(--color-primary);
+}
+
+/* ---------- Бургер (скрыт на десктопе) ---------- */
+.burger {
+  display: none;
+  font-size: 2rem;
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  cursor: pointer;
+  padding: 0 0.5rem;
+}
+
+/* ---------- Сетка проектов (Grid) ---------- */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 40px;
+}
+
+.project-card {
+  background: #f4f0fa;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Анимация */
+  animation: fadeInUp 0.6s ease forwards;
+  opacity: 0; /* чтобы анимация сработала */
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+}
+
+.project-card h3 {
+  color: #4A2A7A;
+  margin-bottom: 0.5rem;
+}
+
+/* Задержки для эффекта "лесенки" */
+.project-card:nth-child(2) { animation-delay: 0.15s; }
+.project-card:nth-child(3) { animation-delay: 0.30s; }
+.project-card:nth-child(4) { animation-delay: 0.45s; }
+.project-card:nth-child(5) { animation-delay: 0.60s; }
+.project-card:nth-child(6) { animation-delay: 0.75s; }
+
+/* ---------- Ключевые кадры ---------- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Секция "Обо мне" и раскрывающийся блок ---------- */
+.about {
+  margin: 40px 0;
+}
+
+.about h2 {
+  font-size: 1.6rem;
+  color: var(--color-primary);
+  border-left: 5px solid var(--color-accent);
+  padding-left: 15px;
+  margin-bottom: 15px;
+}
+
+.extra-info {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s ease, margin 0.3s ease;
+  background: #f4f0fa;
+  border-radius: 8px;
+  padding: 0 1.5rem;
+  margin: 0;
+}
+
+.extra-info.expanded {
+  max-height: 500px;
+  padding: 1.5rem;
+  margin: 1rem 0;
+}
+
+/* ---------- Кнопки (все) ---------- */
+button {
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease; /* Анимация */
+}
+
+button:hover {
+  background-color: var(--color-accent);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Футер ---------- */
+footer {
+  margin-top: 40px;
+  padding-top: 15px;
+  border-top: 2px solid #ddd;
+  text-align: center;
+  color: #555;
+}
+
+/* ---------- Медиа-запросы (мобильная адаптация) ---------- */
+@media (max-width: 768px) {
+  .burger {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: #fafafa;
+    padding: 1rem 0;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    border-top: 1px solid var(--color-primary);
+    z-index: 10;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  nav a {
+    padding: 0.8rem 2rem;
+    border-bottom: 1px solid #eee;
+    text-align: center;
+    width: 100%;
+  }
+
+  nav a:last-child {
+    border-bottom: none;
+  }
+
+  .projects-grid {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.5rem;
+  }
+  .burger {
+    font-size: 1.8rem;
+  }
+  .project-card {
+    padding: 1rem;
+  }
+}

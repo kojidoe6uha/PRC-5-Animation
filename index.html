@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Анимации</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Шапка с бургером -->
+  <header>
+    <h1>Моё портфолио</h1>
+    <button class="burger" id="burger-btn" aria-label="Открыть меню">☰</button>
+    <nav>
+      <a href="#" class="active">Главная</a>
+      <a href="#">Проекты</a>
+      <a href="#">Обо мне</a>
+      <a href="#">Контакты</a>
+    </nav>
+  </header>
+
+  <!-- Секция проектов с грид-сеткой -->
+  <section class="projects">
+    <h2>Мои проекты</h2>
+    <div class="projects-grid">
+      <article class="project-card"><h3>Проект 1</h3><p>Описание проекта</p></article>
+      <article class="project-card"><h3>Проект 2</h3><p>Описание проекта</p></article>
+      <article class="project-card"><h3>Проект 3</h3><p>Описание проекта</p></article>
+      <article class="project-card"><h3>Проект 4</h3><p>Описание проекта</p></article>
+      <article class="project-card"><h3>Проект 5</h3><p>Описание проекта</p></article>
+      <article class="project-card"><h3>Проект 6</h3><p>Описание проекта</p></article>
+    </div>
+  </section>
+
+  <!-- Секция "Обо мне" с раскрывающимся блоком -->
+  <section class="about">
+    <h2>Обо мне</h2>
+    <p>Краткая информация обо мне. Нажмите кнопку, чтобы узнать больше.</p>
+    <div class="extra-info" id="extra-info">
+      <p>Дополнительный текст о себе, который раскрывается по клику. Здесь можно рассказать о навыках, увлечениях или опыте работы.</p>
+    </div>
+    <button id="toggle-btn">Показать больше</button>
+  </section>
+
+  <!-- Футер -->
+  <footer>
+    <p>&copy; 2026 Все права защищены</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
